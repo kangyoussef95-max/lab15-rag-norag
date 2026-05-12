@@ -59,7 +59,8 @@ STREAM_ON = True
 # without actually finding the specific information about Denis.
 
 crime_and_punishment_text = ""
-with open("docs/CrimeAndPunishment.txt", "r") as f:
+# Open the book using UTF-8 and replace any undecodable bytes to avoid Unicode errors on Windows
+with open("docs/CrimeAndPunishment.txt", "r", encoding="utf-8", errors="replace") as f:
     crime_and_punishment_text = f.read()
 
 # Create a truncated version of the text to ensure it fits the 250k context window of the model
